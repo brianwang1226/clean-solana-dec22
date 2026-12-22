@@ -1,6 +1,7 @@
-// Clean Hourly Solana paper bot (Dec 22).
+// Clean Hourly Solana paper bot (Dec 22), cash-first edition.
 //
-// Cash is the default position. Capital is only put to work in two
+// Cash is the default position; idle capital loses nothing here.
+// Capital is only put to work in two
 // situations, both judged purely from hourly closes already seen:
 //
 //   1. Broad advance: the median 15-hour return across the whole
