@@ -214,7 +214,8 @@ function decideBuys(state: BarsState): OrderInput[] {
     const leaders = [...picture.returns.entries()]
       .filter(([symbol, ret]) => symbol !== GUARD_SYMBOL && !busy.has(symbol) && ret > LEADER_MIN)
       .filter(([symbol]) => (trailingReturn(symbol, SHORT_LOOKBACK) ?? -1) > 0)
-      .sort((a, b) => b[1] - a[1])
+      // Deterministic tie-break so equal returns never depend on map order.
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, MAX_LEADERS);
     for (const [symbol] of leaders) {
       const order = buyOrder(state, symbol, LEADER_WEIGHT, 'trend');
@@ -230,7 +231,7 @@ function decideBuys(state: BarsState): OrderInput[] {
     const candidates = [...picture.returns.entries()]
       .filter(([symbol, ret]) => symbol !== GUARD_SYMBOL && !busy.has(symbol) && ret <= DIP_DROP)
       .filter(([symbol]) => (trailingReturn(symbol, 3) ?? -1) > -0.01)
-      .sort((a, b) => a[1] - b[1]);
+      .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
     if (candidates.length > 0) {
       const order = buyOrder(state, candidates[0][0], DIP_WEIGHT, 'dip');
       if (order) orders.push(order);
